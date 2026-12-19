@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "NEXUS AI API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "researchId",
+      "value": "PASTE_RESEARCH_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "List architectures",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/research/architectures"
+      }
+    },
+    {
+      "name": "Submit research",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"What are the latest developments in renewable energy storage?\",\"architecture\":\"iterative\"}"
+        },
+        "url": "{{baseUrl}}/api/research/query"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/research/history"
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/research/{{researchId}}/status"
+      }
+    },
+    {
+      "name": "Result",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/research/{{researchId}}/result"
+      }
+    },
+    {
+      "name": "Trace",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/research/{{researchId}}/trace"
+      }
+    },
+    {
+      "name": "Compare architectures",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"What are the latest developments in renewable energy storage?\"}"
+        },
+        "url": "{{baseUrl}}/api/research/compare"
+      }
+    }
+  ]
+}
