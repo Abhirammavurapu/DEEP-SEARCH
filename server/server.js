@@ -7,17 +7,11 @@ import researchRoutes from "./routes/researchRoutes.js";
 const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://deep-search-iqdyc7ndk-abhi-36f1.vercel.app"
+  "https://deep-search-evqp0v15p-abhi-36f1.vercel.app"
 ];
 
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
